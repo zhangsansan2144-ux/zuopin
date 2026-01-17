@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的作品集 | 摄影/视频剪辑</title>
+    <!-- 引入Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 引入Font Awesome图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 自定义样式 -->
+    <style>
+        /* 全局样式 */
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            background-color: #f8f9fa;
+            scroll-behavior: smooth;
+        }
+        /* 导航栏样式 */
+        .navbar {
+            background-color: #212529 !important;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .navbar-brand, .nav-link {
+            color: #fff !important;
+        }
+        .nav-link:hover {
+            color: #ffc107 !important;
+        }
+        /* 英雄区（首页头部） */
+        .hero {
+            height: 45vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://picsum.photos/1920/1080?random=1') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.2rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+        }
+        .hero .btn {
+            padding: 0.5rem 1.2rem;
+            font-size: 1.2rem;
+        }
+        /* 作品分类区 */
+        .category-card {
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+            margin-bottom: 20px;
+        }
+        .category-card:hover {
+            transform: scale(1.05);
+            color: #ffc107;
+        }
+        .category-overlay {
+            background: rgba(0,0,0,0.6);
+            padding: 2rem;
+            border-radius: 8px;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        /* 作品展示容器 - 修复核心：统一尺寸+闭合布局 */
+        .work-card {
+            border: none;          /* 去掉边框 */
+            box-shadow: none;      /* 去掉阴影 */
+            border-radius: 0;      /* 去掉圆角 */
+            overflow: hidden;      /* 恢复溢出隐藏，避免图片超出容器 */
+            margin-bottom: 30px;   /* 保留底部间距避免拥挤 */
+            background: transparent; /* 背景透明 */
+            transition: none;      /* 去掉hover动画 */
+        }
+        .work-card:hover {
+            transform: none;       /* 去掉hover上浮效果 */
+        }
+        /* 核心修复：统一图片容器尺寸（摄影/海报通用） */
+        .work-img-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4/3;     /* 统一宽高比4:3，摄影常用，可改为3/2/16/9 */
+        }
+        .work-img-wrapper img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;     /* 图片按比例填充，不拉伸/变形 */
+        }
+        /* 视频样式：仅适配宽度，保留基础比例 */
+        .work-card video {
+            width: 100%;           /* 宽度适配容器 */
+            aspect-ratio: 16/9;    /* 视频统一16:9比例 */
+            object-fit: cover;     /* 避免视频变形 */
+        }
+        /* 页脚 */
+        footer {
+            background-color: #212529;
+            color: #fff;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        .social-icon {
+            color: #fff;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+        .social-icon:hover {
+            color: #ffc107;
+        }
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .category-card {
+                height: 200px;
+            }
+            .work-img-wrapper {
+                aspect-ratio: 3/2; /* 移动端适配，调整为3:2 */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 首页英雄区 -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>我的创意作品集</h1>
+            <a href="#photography" class="btn btn-warning btn-lg">浏览作品</a>
+        </div>
+    </section>
+
+    <!-- 摄影作品展示（修复标签闭合+统一尺寸） -->
+    <section id="photography" class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <!-- 摄影作品2 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/333.jpg?raw=true" alt="摄影作品2">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品3 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/222.jpg?raw=true" alt="摄影作品3">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品5 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/555.jpg?raw=true" alt="摄影作品5">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品6 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/666.jpg?raw=true" alt="摄影作品6">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品7 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/777.jpg?raw=true" alt="摄影作品7">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品8 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/888.jpg?raw=true" alt="摄影作品8">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品9 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/999.jpg?raw=true" alt="摄影作品9">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品10 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/1010.jpg?raw=true" alt="摄影作品10">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品12 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/1212.jpg?raw=true" alt="摄影作品12">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品13 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/1313.jpg?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                                <!-- 摄影作品13 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/1515.jpg?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                                <!-- 摄影作品13 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/1616.jpg?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                                <!-- 摄影作品13 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/1717.jpg?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品13 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/2121.jpg?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品13 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/2222.jpg?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品13 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/2525.jpg?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品13 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/2626.jpeg?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品13 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/2929.jpg?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品13 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/3030.jpg?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品13 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/3131.jpeg?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品13 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/3333.jpg?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品13 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/3434.jpeg?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品13 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/3636.jpeg?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品13 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/3737.jpg?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品13 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/3939.JPG?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品13 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/4040.jpeg?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品13 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/4141.jpeg?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品13 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/4343.JPG?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品13 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/4545.jpeg?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品13 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/4646.jpeg?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品13 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/4747.jpeg?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品13 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/4848.jpeg?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品13 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/4949.jpg?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品13 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/5050.JPG?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品13 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/5151.JPG?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                 <!-- 摄影作品13 -->
+                 <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/5353.jpg?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                 <!-- 摄影作品13 -->
+                 <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/5454.JPG?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                 <!-- 摄影作品13 -->
+                 <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/5555.jpg?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                 <!-- 摄影作品13 -->
+                 <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/5656.jpg?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                 <!-- 摄影作品13 -->
+                 <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/5757.jpg?raw=true" alt="摄影作品13">
+                        </div>
+                    </div>
+                </div>
+                <!-- 摄影作品14 -->
+                <div class="col-md-4">
+                    <div class="card work-card">
+                        <div class="work-img-wrapper">
+                            <img src="https://github.com/zhangsansan2144-ux/limei/blob/main/1414.jpg?raw=true" alt="摄影作品14">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <p>© 所有作品均为原创</p>
+            <div class="mt-3">
+                <a href="#" class="social-icon"><i class="fab fa-weixin"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-behance"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 引入Bootstrap JS和依赖 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- 自定义JS（平滑滚动） -->
+    <script>
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
